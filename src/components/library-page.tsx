@@ -139,7 +139,6 @@ function FilterOptions<T extends string>({
 }
 
 function LibraryCard({ character }: { character: StickerCharacter }) {
-  const pets = useAppStore((state) => state.pets);
   const selectSticker = useAppStore((state) => state.selectSticker);
   const addPet = useAppStore((state) => state.addPet);
   const reduceMotion = useAppStore((state) => state.settings.reduceMotion);
@@ -159,7 +158,15 @@ function LibraryCard({ character }: { character: StickerCharacter }) {
   const quickStates = stateCount <= 3
     ? variants.map((_, index) => index)
     : [0, Math.floor(stateCount / 2), stateCount - 1];
-  const onDesktop = pets.filter((pet) => variants.some((variant) => variant.id === pet.stickerId)).length;
+  // Return a number from the selector so dragging other pets doesn't re-render
+  // every card in the library.
+  const onDesktop = useAppStore((state) => {
+    let count = 0;
+    for (const pet of state.pets) {
+      if (variants.some((variant) => variant.id === pet.stickerId)) count += 1;
+    }
+    return count;
+  });
   const artwork = { background: `radial-gradient(120% 110% at 50% 0%, #fff 0%, ${sticker.accent} 100%)` };
 
   const chooseState = (index: number) => {
@@ -395,6 +402,23 @@ export function LibraryPage({ openPackPickerInitially }: { openPackPickerInitial
   const [format, setFormat] = useState<FormatFilter>("all");
   const [multiStateOnly, setMultiStateOnly] = useState(false);
   const [createdOnly, setCreatedOnly] = useState(false);
+  const [onDesktopOnly, setOnDesktopOnly] = useState(false);
+  const desktopStickerKey = useAppStore((state) => {
+    const ids = new Set<string>();
+    for (const pet of state.pets) ids.add(pet.stickerId);
+    return [...ids].sort().join("|");
+  });
+  const desktopStickerIds = useMemo(
+    () => new Set(desktopStickerKey ? desktopStickerKey.split("|") : []),
+    [desktopStickerKey]
+  );
+  const desktopCharacterCount = useMemo(
+    () => catalog.reduce(
+      (count, character) => count + (character.variants.some((variant) => desktopStickerIds.has(variant.id)) ? 1 : 0),
+      0
+    ),
+    [catalog, desktopStickerIds]
+  );
   const searchInput = useRef<HTMLInputElement | null>(null);
   const results = useRef<HTMLDivElement | null>(null);
   const activeDetails = [
@@ -409,7 +433,8 @@ export function LibraryPage({ openPackPickerInitially }: { openPackPickerInitial
     activeDetails.length > 0 ||
     format !== "all" ||
     multiStateOnly ||
-    createdOnly;
+    createdOnly ||
+    onDesktopOnly;
 
   const choosePack = (next: string) => {
     setPackId(next);
@@ -425,6 +450,7 @@ export function LibraryPage({ openPackPickerInitially }: { openPackPickerInitial
     setFormat("all");
     setMultiStateOnly(false);
     setCreatedOnly(false);
+    setOnDesktopOnly(false);
     results.current?.scrollTo({ top: 0 });
   }, []);
 
@@ -439,6 +465,7 @@ export function LibraryPage({ openPackPickerInitially }: { openPackPickerInitial
       if (style !== "all" && character.style !== style) return false;
       if (mood !== "all" && character.mood !== mood) return false;
       if (multiStateOnly && character.variants.length <= 1) return false;
+      if (onDesktopOnly && !character.variants.some((variant) => desktopStickerIds.has(variant.id))) return false;
 
       const hasAnimated = characterHasAnimated(character);
       if (format === "static" && hasAnimated) return false;
@@ -470,7 +497,7 @@ export function LibraryPage({ openPackPickerInitially }: { openPackPickerInitial
 
       return tokens.every((token) => haystack.includes(token));
     });
-  }, [catalog, createdOnly, format, mood, multiStateOnly, packId, query, style, subject]);
+  }, [catalog, createdOnly, desktopStickerIds, format, mood, multiStateOnly, onDesktopOnly, packId, query, style, subject]);
 
   // 页面标题移到了顶栏（WindowBar），这里只把统计与“清除筛选”报到顶栏
   const setPageMeta = useUiStore((state) => state.setPageMeta);
@@ -525,6 +552,25 @@ export function LibraryPage({ openPackPickerInitially }: { openPackPickerInitial
           >
             <Layers className="size-3.5" aria-hidden />
             多状态
+          </button>
+          <button
+            type="button"
+            aria-pressed={onDesktopOnly}
+            onClick={() => setOnDesktopOnly((selected) => !selected)}
+            className={cn(
+              "pressable inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-[#7eaff6]",
+              onDesktopOnly
+                ? "border-[#a9cdf9] bg-[#e8f2ff] text-[#365f91]"
+                : "border-[#dce7f5] bg-white/80 text-ink-soft hover:bg-white"
+            )}
+          >
+            <MonitorUp className="size-3.5" aria-hidden />
+            在桌面
+            {desktopCharacterCount > 0 && (
+              <span className="rounded-md bg-white/80 px-1 text-[10px] tabular-nums text-[#4c719d]">
+                {desktopCharacterCount}
+              </span>
+            )}
           </button>
           <button
             type="button"
@@ -610,8 +656,8 @@ export function LibraryPage({ openPackPickerInitially }: { openPackPickerInitial
               <span className="grid h-12 w-12 place-items-center rounded-full bg-white/70 text-ink-faint">
                 <Search className="h-5 w-5" />
               </span>
-              <p className="text-[12px] font-semibold text-ink-soft">没有找到匹配的贴纸</p>
-              <p className="text-[10.5px] text-ink-faint">换个关键词，或者少选几个筛选条件</p>
+              <p className="text-[12px] font-semibold text-ink-soft">{onDesktopOnly && desktopCharacterCount === 0 ? "桌面上还没有贴纸" : "没有找到匹配的贴纸"}</p>
+              <p className="text-[10.5px] text-ink-faint">{onDesktopOnly && desktopCharacterCount === 0 ? "点卡片上的「放到桌面」就会出现在这里" : "换个关键词，或者少选几个筛选条件"}</p>
             </div>
           </div>
         )}

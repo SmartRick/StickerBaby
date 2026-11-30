@@ -344,6 +344,9 @@ export const useAppStore = create<AppStore>()(
         if (!STICKER_MODES.includes(settings.stickerMode)) settings.stickerMode = "desk";
         settings.collisions = { ...DEFAULT_SETTINGS.collisions, ...saved?.settings?.collisions };
         delete settings.petCollisions;
+        // 全局尺寸和减少动效已从设置页移除：尺寸归 1，动效交给桌面页的轻微晃动。
+        settings.petScale = 1;
+        settings.reduceMotion = false;
         return {
           ...current,
           ...saved,

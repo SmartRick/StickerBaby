@@ -3,6 +3,8 @@ import { LanControl } from "@/components/lan-control";
 import {
   ArrowDown,
   Blend,
+  ExternalLink,
+  GitBranch,
   Info,
   Keyboard,
   Monitor,
@@ -10,13 +12,13 @@ import {
   Orbit,
   Power,
   RotateCcw,
-  SlidersHorizontal,
   Sparkles,
   Timer,
   Trash2,
   Eye,
   EyeOff,
 } from "lucide-react";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { SectionCard, SettingRow, ShortcutKey } from "@/components/setting-parts";
@@ -37,6 +39,15 @@ import { STICKERS } from "@/lib/stickers";
 import { toast } from "@/lib/toast";
 import { invokeSafe, quitApp } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
+
+const GITHUB_URL = "https://github.com/SmartRick/StickerBaby";
+async function openGithub() {
+  try {
+    await openUrl(GITHUB_URL);
+  } catch {
+    window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
+  }
+}
 
 export function SettingsPage() {
   const settings = useAppStore((state) => state.settings);
@@ -141,42 +152,6 @@ export function SettingsPage() {
               <span>清晰可见</span>
             </div>
           </div>
-        </SectionCard>
-
-        <SectionCard
-          icon={<SlidersHorizontal className="h-4 w-4" />}
-          title="外观"
-          description="让贴纸更合你的桌面"
-        >
-          <div className="pb-3 pt-3">
-            <div className="flex items-center justify-between pb-2">
-              <div>
-                <p className="text-[11.5px] font-semibold text-ink">贴纸大小</p>
-                <p className="mt-0.5 text-[9.5px] text-ink-soft">统一调整桌面上所有贴纸的尺寸</p>
-              </div>
-              <span className="rounded-full bg-white/70 px-2 py-1 text-[9.5px] font-bold text-[#5d7697]">
-                {Math.round(settings.petScale * 100)}%
-              </span>
-            </div>
-            <Slider
-              value={[Math.round(settings.petScale * 100)]}
-              min={70}
-              max={140}
-              step={5}
-              onValueChange={([value]) => setSettings({ petScale: value / 100 })}
-              className="[&_[data-slot=slider-range]]:bg-[#8cb8f5] [&_[data-slot=slider-thumb]]:border-[#8cb8f5]"
-            />
-          </div>
-          <SettingRow
-            title="减少动态效果"
-            description="关闭呼吸、摇摆等闲置动画，更省电"
-            control={
-              <Switch
-                checked={settings.reduceMotion}
-                onCheckedChange={(checked) => setSettings({ reduceMotion: checked })}
-              />
-            }
-          />
         </SectionCard>
 
         <SectionCard icon={<Keyboard className="h-4 w-4" />} title="快捷操作" description="任何时候都能用">
@@ -296,6 +271,65 @@ export function SettingsPage() {
           </div>
         </SectionCard>
 
+        <SectionCard icon={<Info className="h-4 w-4" />} title="关于软件" description="版本、开源地址与使用说明">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <div>
+              <p className="text-[11.5px] font-semibold text-ink">贴纸宝宝 · Sticker Baby</p>
+              <p className="mt-0.5 text-[9.5px] text-ink-soft">桌面宠物 · 贴纸 · 全屏玩法 · 手机遥控</p>
+            </div>
+            <Dialog>
+              <DialogTrigger asChild>
+                <button
+                  type="button"
+                  className="pressable inline-flex h-8 items-center gap-1.5 rounded-full border border-[#d5e6fb] bg-[#eef6ff] px-3 text-[10px] font-bold text-[#3f70a8] hover:bg-[#e3f0ff]"
+                >
+                  <Sparkles className="h-3 w-3" /> 查看介绍
+                </button>
+              </DialogTrigger>
+              <DialogContent className="max-h-[84vh] overflow-y-auto rounded-[26px] border-white/80 bg-[#fbfdff] sm:max-w-[560px]">
+                <DialogHeader>
+                  <DialogTitle className="flex flex-wrap items-center gap-2 font-display text-[22px]">
+                    🐾 贴纸宝宝
+                    <span className="text-[11px] font-semibold tracking-[0.18em] text-ink-faint">STICKER BABY</span>
+                  </DialogTitle>
+                  <DialogDescription className="text-[12px] leading-6 text-ink-soft">
+                    把可爱，贴进每一天。
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-3 text-[12px] leading-6 text-ink-soft">
+                  <p>
+                    贴纸宝宝是一款<strong className="text-ink">桌面宠物 + 贴纸工具</strong>：把各种手绘小伙伴放到桌面上，陪你工作、学习、发呆。它不只是会卖萌，还能在桌面上滑行、漂浮、坠落，或者突然给你放一场烟花。
+                  </p>
+                  <div className="rounded-2xl bg-[#eef6ff] p-3.5">
+                    <p className="font-bold text-ink">✨ 可以做什么</p>
+                    <div className="mt-1.5 space-y-1.5">
+                      <p>🐾 拖动、甩出、缩放、翻转，让贴纸在桌面上滑动、漂浮、坠落或堆叠。</p>
+                      <p>💥 全屏烟花、爱心雨、金币雨、下雪、樱花，还有恶作剧和屏幕扰动。</p>
+                      <p>📱 手机和电脑连同一 Wi-Fi，手机可以遥控贴纸、播放特效和切换桌面模式。</p>
+                      <p>🎨 从图片抠图、视频贴纸到自制专属贴纸，做一只只属于自己的贴纸。</p>
+                      <p>🧳 数据保存在软件旁的 data 文件夹，换电脑时一起带走。</p>
+                    </div>
+                  </div>
+                  <p>🔒 隐私：手机遥控只在局域网内使用，配对需要电脑确认，不会把贴纸上传到云端。</p>
+                  <p>📦 技术：Tauri 2 + React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui。</p>
+                  <p>🌱 贴纸宝宝是开源项目，欢迎来 GitHub 看看、提建议，或者点一颗 Star ⭐</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void openGithub()}
+                  className="pressable flex w-full items-center justify-between gap-3 rounded-2xl border border-[#d5e6fb] bg-white px-4 py-3 text-left hover:border-[#a9cdf9] hover:bg-[#f4f9ff]"
+                >
+                  <span className="flex items-center gap-2 text-[11.5px] font-bold text-[#315b8e]">
+                    <GitBranch className="h-4 w-4" /> GitHub · SmartRick/StickerBaby
+                  </span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#6d8aac]" />
+                </button>
+                <p className="text-center text-[9.5px] text-ink-faint">v0.1.0 · 用可爱和代码做的小东西</p>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </SectionCard>
+
         <div className="flex items-center justify-center gap-2 py-2 text-[9.5px] text-ink-faint">
           <Sparkles className="h-3 w-3" />
           贴纸宝宝 v0.1.0 · 用 Tauri + React + shadcn/ui 制作
@@ -330,15 +364,15 @@ export function SettingsPage() {
                 className="transition-all duration-700"
                 style={{
                   opacity: settings.autoDim && idlePreview ? settings.dimOpacity : 1,
-                  width: `${132 * settings.petScale}px`,
-                  height: `${132 * settings.petScale}px`,
+                  width: "132px",
+                  height: "132px",
                   maxWidth: "82%",
                   maxHeight: "82%",
                 }}
               >
                 <StickerImage
                   sticker={sticker}
-                  className={`h-full w-full ${settings.reduceMotion ? "" : "animate-[float_5.4s_ease-in-out_infinite]"} drop-shadow-[0_18px_20px_rgba(40,60,90,0.25)]`}
+                  className={`h-full w-full ${settings.idleMotion ? "animate-[float_5.4s_ease-in-out_infinite]" : ""} drop-shadow-[0_18px_20px_rgba(40,60,90,0.25)]`}
                 />
               </div>
             </div>
