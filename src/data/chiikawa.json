@@ -1,0 +1,527 @@
+[
+  {
+    "id": "chiikawa-emotions",
+    "character": "chiikawa",
+    "name": "吉伊 · 情绪",
+    "en": "Chiikawa · Emotions",
+    "theme": "情绪",
+    "phrase": "今天的心情，都写在脸上啦。",
+    "tags": [
+      "吉伊",
+      "chiikawa",
+      "小可爱",
+      "白团子",
+      "情绪",
+      "表情",
+      "心情"
+    ],
+    "artworks": [
+      {
+        "source": "01-chiikawa-emotions-01.webp",
+        "description": "shy greeting with one paw waving"
+      },
+      {
+        "source": "01-chiikawa-emotions-02.webp",
+        "description": "joyful celebration with both paws lifted"
+      },
+      {
+        "source": "01-chiikawa-emotions-03.webp",
+        "description": "tearful overwhelmed face with paws together"
+      },
+      {
+        "source": "01-chiikawa-emotions-04.webp",
+        "description": "peacefully curled-up sleeping"
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-snacks",
+    "character": "chiikawa",
+    "name": "吉伊 · 零食",
+    "en": "Chiikawa · Snacks",
+    "theme": "零食",
+    "phrase": "一口小零食，治愈一整天。",
+    "tags": [
+      "吉伊",
+      "chiikawa",
+      "小可爱",
+      "白团子",
+      "零食",
+      "美食",
+      "吃货"
+    ],
+    "artworks": [
+      {
+        "source": "02-chiikawa-snacks-01.webp",
+        "description": "holding and nibbling a triangular rice ball with nori"
+      },
+      {
+        "source": "02-chiikawa-snacks-02.webp",
+        "description": "hugging a tiny caramel pudding cup and spoon"
+      },
+      {
+        "source": "02-chiikawa-snacks-03.webp",
+        "description": "warming both paws on a small peach tea mug"
+      },
+      {
+        "source": "02-chiikawa-snacks-04.webp",
+        "description": "holding a big red strawberry and smiling shyly"
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-workday",
+    "character": "chiikawa",
+    "name": "吉伊 · 打工",
+    "en": "Chiikawa · Workday",
+    "theme": "打工",
+    "phrase": "打工再累，也要小小声加油。",
+    "tags": [
+      "吉伊",
+      "chiikawa",
+      "小可爱",
+      "白团子",
+      "打工",
+      "职场",
+      "上班"
+    ],
+    "artworks": [
+      {
+        "source": "03-chiikawa-workday-01.webp",
+        "description": "concentrating at a tiny lavender laptop, no logos"
+      },
+      {
+        "source": "03-chiikawa-workday-02.webp",
+        "description": "holding an open blank notebook and short pencil"
+      },
+      {
+        "source": "03-chiikawa-workday-03.webp",
+        "description": "exhausted sitting beside a modest stack of blank papers"
+      },
+      {
+        "source": "03-chiikawa-workday-04.webp",
+        "description": "happily hugging a little cream coin purse with one golden coin"
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-desktop",
+    "character": "chiikawa",
+    "name": "吉伊 · 桌面",
+    "en": "Chiikawa · Desktop",
+    "theme": "桌面",
+    "phrase": "趴在桌角，陪你一整天。",
+    "tags": [
+      "吉伊",
+      "chiikawa",
+      "小可爱",
+      "白团子",
+      "桌面",
+      "陪伴",
+      "日常"
+    ],
+    "artworks": [
+      {
+        "source": "04-chiikawa-desktop-01.webp",
+        "description": "front-facing upper body leaning forward, chin and both paws resting on an invisible ledge, no actual ledge"
+      },
+      {
+        "source": "04-chiikawa-desktop-02.webp",
+        "description": "full body dangling gently as if lifted by the scruff, no human hand"
+      },
+      {
+        "source": "04-chiikawa-desktop-03.webp",
+        "description": "floating gently sideways with four relaxed short limbs, awake curious face"
+      },
+      {
+        "source": "04-chiikawa-desktop-04.webp",
+        "description": "peeking sideways from an imaginary vertical edge, complete self-contained silhouette, no wall"
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-cozy",
+    "character": "chiikawa",
+    "name": "吉伊 · 治愈",
+    "en": "Chiikawa · Cozy",
+    "theme": "治愈",
+    "phrase": "软软地待着，就很幸福。",
+    "tags": [
+      "吉伊",
+      "chiikawa",
+      "小可爱",
+      "白团子",
+      "治愈",
+      "围巾",
+      "温暖"
+    ],
+    "artworks": [
+      {
+        "source": "05-chiikawa-cozy-01.webp",
+        "description": "snuggled in a pale pink scarf hugging self"
+      },
+      {
+        "source": "05-chiikawa-cozy-02.webp",
+        "description": "holding a little yellow umbrella above head, no rain background"
+      },
+      {
+        "source": "05-chiikawa-cozy-03.webp",
+        "description": "holding a single tiny white daisy with shy smile"
+      },
+      {
+        "source": "05-chiikawa-cozy-04.webp",
+        "description": "offering a tiny wrapped pale pink gift with bow"
+      }
+    ]
+  },
+  {
+    "id": "hachiware-emotions",
+    "character": "hachiware",
+    "name": "小八 · 情绪",
+    "en": "Hachiware · Emotions",
+    "theme": "情绪",
+    "phrase": "嘿嘿，今天也要元气满满！",
+    "tags": [
+      "小八",
+      "hachiware",
+      "哈契瓦乐",
+      "八字猫",
+      "情绪",
+      "表情",
+      "心情"
+    ],
+    "artworks": [
+      {
+        "source": "06-hachiware-emotions-01.webp",
+        "description": "enthusiastically waving hello"
+      },
+      {
+        "source": "06-hachiware-emotions-02.webp",
+        "description": "laughing joyfully with paws on belly"
+      },
+      {
+        "source": "06-hachiware-emotions-03.webp",
+        "description": "surprised with wide simple eyes and tiny open mouth"
+      },
+      {
+        "source": "06-hachiware-emotions-04.webp",
+        "description": "sweetly crying happy tears with paws together"
+      }
+    ]
+  },
+  {
+    "id": "hachiware-snacks",
+    "character": "hachiware",
+    "name": "小八 · 零食",
+    "en": "Hachiware · Snacks",
+    "theme": "零食",
+    "phrase": "拉面、鲷鱼烧，统统到碗里来。",
+    "tags": [
+      "小八",
+      "hachiware",
+      "哈契瓦乐",
+      "八字猫",
+      "零食",
+      "美食",
+      "吃货"
+    ],
+    "artworks": [
+      {
+        "source": "07-hachiware-snacks-01.webp",
+        "description": "eating a triangular rice ball with nori"
+      },
+      {
+        "source": "07-hachiware-snacks-02.webp",
+        "description": "holding a tiny ramen bowl and lifting noodles with chopsticks"
+      },
+      {
+        "source": "07-hachiware-snacks-03.webp",
+        "description": "hugging a golden fish-shaped taiyaki pastry"
+      },
+      {
+        "source": "07-hachiware-snacks-04.webp",
+        "description": "sipping warm tea from a tiny blue mug"
+      }
+    ]
+  },
+  {
+    "id": "hachiware-workday",
+    "character": "hachiware",
+    "name": "小八 · 打工",
+    "en": "Hachiware · Workday",
+    "theme": "打工",
+    "phrase": "扫扫地、看看书，也是认真的一天。",
+    "tags": [
+      "小八",
+      "hachiware",
+      "哈契瓦乐",
+      "八字猫",
+      "打工",
+      "职场",
+      "上班"
+    ],
+    "artworks": [
+      {
+        "source": "08-hachiware-workday-01.webp",
+        "description": "typing at a tiny light blue laptop, no logos"
+      },
+      {
+        "source": "08-hachiware-workday-02.webp",
+        "description": "holding a little straw broom, cheerful cleaning pose"
+      },
+      {
+        "source": "08-hachiware-workday-03.webp",
+        "description": "holding a thin blue adventure staff upright, proud brave pose"
+      },
+      {
+        "source": "08-hachiware-workday-04.webp",
+        "description": "reading an open blank little book with curious smile"
+      }
+    ]
+  },
+  {
+    "id": "hachiware-desktop",
+    "character": "hachiware",
+    "name": "小八 · 桌面",
+    "en": "Hachiware · Desktop",
+    "theme": "桌面",
+    "phrase": "戴着耳机，陪你安静一会儿。",
+    "tags": [
+      "小八",
+      "hachiware",
+      "哈契瓦乐",
+      "八字猫",
+      "桌面",
+      "陪伴",
+      "日常"
+    ],
+    "artworks": [
+      {
+        "source": "09-hachiware-desktop-01.webp",
+        "description": "upper body leaning forward with chin and both paws on an invisible horizontal ledge, no physical ledge"
+      },
+      {
+        "source": "09-hachiware-desktop-02.webp",
+        "description": "curled up asleep with small blue tail tucked around body"
+      },
+      {
+        "source": "09-hachiware-desktop-03.webp",
+        "description": "full body dangling gently as if lifted by the scruff, no human hand"
+      },
+      {
+        "source": "09-hachiware-desktop-04.webp",
+        "description": "wearing tiny pale blue headphones, eyes closed, gently enjoying music"
+      }
+    ]
+  },
+  {
+    "id": "hachiware-adventure",
+    "character": "hachiware",
+    "name": "小八 · 冒险",
+    "en": "Hachiware · Adventure",
+    "theme": "冒险",
+    "phrase": "背上小包，去桌面的另一边冒险！",
+    "tags": [
+      "小八",
+      "hachiware",
+      "哈契瓦乐",
+      "八字猫",
+      "冒险",
+      "背包",
+      "星星"
+    ],
+    "artworks": [
+      {
+        "source": "10-hachiware-adventure-01.webp",
+        "description": "wearing a tiny blue backpack, one paw waving, ready for outing"
+      },
+      {
+        "source": "10-hachiware-adventure-02.webp",
+        "description": "holding a little mint umbrella, no weather scene"
+      },
+      {
+        "source": "10-hachiware-adventure-03.webp",
+        "description": "reaching toward one small golden star held close to body"
+      },
+      {
+        "source": "10-hachiware-adventure-04.webp",
+        "description": "holding a small brass telescope to one eye, adventurous expression"
+      }
+    ]
+  },
+  {
+    "id": "usagi-emotions",
+    "character": "usagi",
+    "name": "乌萨奇 · 情绪",
+    "en": "Usagi · Emotions",
+    "theme": "情绪",
+    "phrase": "呜啦！今天也要热热闹闹！",
+    "tags": [
+      "乌萨奇",
+      "usagi",
+      "兔子",
+      "疯兔",
+      "情绪",
+      "表情",
+      "心情"
+    ],
+    "artworks": [
+      {
+        "source": "11-usagi-emotions-01.webp",
+        "description": "wildly celebrating with raised short paws, open mouth, long ears upright"
+      },
+      {
+        "source": "11-usagi-emotions-02.webp",
+        "description": "smug confident grin, tiny paws on hips"
+      },
+      {
+        "source": "11-usagi-emotions-03.webp",
+        "description": "suddenly shocked, both long ears upright, tiny open mouth"
+      },
+      {
+        "source": "11-usagi-emotions-04.webp",
+        "description": "furious pouting with tiny clenched paws, small orange anger mark beside head"
+      }
+    ]
+  },
+  {
+    "id": "usagi-snacks",
+    "character": "usagi",
+    "name": "乌萨奇 · 零食",
+    "en": "Usagi · Snacks",
+    "theme": "零食",
+    "phrase": "胡萝卜和披萨，都是我的！",
+    "tags": [
+      "乌萨奇",
+      "usagi",
+      "兔子",
+      "疯兔",
+      "零食",
+      "美食",
+      "吃货"
+    ],
+    "artworks": [
+      {
+        "source": "12-usagi-snacks-01.webp",
+        "description": "holding a triangular cheese pizza slice, mischievous happy expression"
+      },
+      {
+        "source": "12-usagi-snacks-02.webp",
+        "description": "hugging and nibbling a large orange carrot"
+      },
+      {
+        "source": "12-usagi-snacks-03.webp",
+        "description": "carrying a large oval loaf of golden bread"
+      },
+      {
+        "source": "12-usagi-snacks-04.webp",
+        "description": "slurping noodles from a small cream bowl with chopsticks"
+      }
+    ]
+  },
+  {
+    "id": "usagi-workday",
+    "character": "usagi",
+    "name": "乌萨奇 · 打工",
+    "en": "Usagi · Workday",
+    "theme": "打工",
+    "phrase": "虽然很忙，但乌萨奇绝不认输！",
+    "tags": [
+      "乌萨奇",
+      "usagi",
+      "兔子",
+      "疯兔",
+      "打工",
+      "职场",
+      "上班"
+    ],
+    "artworks": [
+      {
+        "source": "13-usagi-workday-01.webp",
+        "description": "furiously typing at a tiny warm yellow laptop, no logos"
+      },
+      {
+        "source": "13-usagi-workday-02.webp",
+        "description": "napping with head on tiny folded arms beside a closed laptop"
+      },
+      {
+        "source": "13-usagi-workday-03.webp",
+        "description": "triumphantly holding a small yellow coin pouch"
+      },
+      {
+        "source": "13-usagi-workday-04.webp",
+        "description": "overwhelmed holding a few loose blank pages, comically frantic expression"
+      }
+    ]
+  },
+  {
+    "id": "usagi-desktop",
+    "character": "usagi",
+    "name": "乌萨奇 · 桌面",
+    "en": "Usagi · Desktop",
+    "theme": "桌面",
+    "phrase": "摊在桌面上，谁也别想叫我起来。",
+    "tags": [
+      "乌萨奇",
+      "usagi",
+      "兔子",
+      "疯兔",
+      "桌面",
+      "陪伴",
+      "日常"
+    ],
+    "artworks": [
+      {
+        "source": "14-usagi-desktop-01.webp",
+        "description": "upper body leaning forward with chin and tiny paws on an invisible ledge, two long ears leaning slightly, no actual ledge"
+      },
+      {
+        "source": "14-usagi-desktop-02.webp",
+        "description": "full body dangling gently as if lifted by the scruff, paws spread, no human hand"
+      },
+      {
+        "source": "14-usagi-desktop-03.webp",
+        "description": "floating diagonally with long ears streaming upward and tiny limbs spread"
+      },
+      {
+        "source": "14-usagi-desktop-04.webp",
+        "description": "sleeping stretched sideways with both long ears resting beside head"
+      }
+    ]
+  },
+  {
+    "id": "usagi-party",
+    "character": "usagi",
+    "name": "乌萨奇 · 派对",
+    "en": "Usagi · Party",
+    "theme": "派对",
+    "phrase": "派对开始啦，一起跳舞吧！",
+    "tags": [
+      "乌萨奇",
+      "usagi",
+      "兔子",
+      "疯兔",
+      "派对",
+      "庆祝",
+      "礼物"
+    ],
+    "artworks": [
+      {
+        "source": "15-usagi-party-01.webp",
+        "description": "wearing a tiny pastel party hat between long ears, excited celebration"
+      },
+      {
+        "source": "15-usagi-party-02.webp",
+        "description": "holding out a small wrapped orange gift"
+      },
+      {
+        "source": "15-usagi-party-03.webp",
+        "description": "cozily wrapped in a coral scarf, long ears visible"
+      },
+      {
+        "source": "15-usagi-party-04.webp",
+        "description": "dancing with one foot raised and holding a tiny pink heart close to body"
+      }
+    ]
+  }
+]

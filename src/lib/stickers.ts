@@ -1,5 +1,6 @@
 import { PACKS } from "@/lib/packs";
 import genshinCharacters from "@/data/genshin.json";
+import chiikawaCharacters from "@/data/chiikawa.json";
 import type { Mood, Style, Subject } from "@/lib/taxonomy";
 
 import type { ChromaKey } from "@/shared/protocol";
@@ -570,12 +571,12 @@ function buildNewStickers(): Omit<Sticker, "kind" | "riveSrc">[] {
 }
 
 // Alternate illustrations are manually selectable, not behavioral poses.
-const GENSHIN_ARTWORK_STATES = ["default", "artwork-2", "artwork-3", "artwork-4"] as const;
+const ARTWORK_STATES = ["default", "artwork-2", "artwork-3", "artwork-4"] as const;
 
 function buildGenshinStickers(): Omit<Sticker, "kind" | "riveSrc">[] {
   const pack = PACKS.find((item) => item.id === "genshin-impact")!;
   return genshinCharacters.flatMap((character) => character.artworks.map((artwork, index) => {
-    const state = GENSHIN_ARTWORK_STATES[index];
+    const state = ARTWORK_STATES[index];
     if (!state) throw new Error(`Too many illustrations for ${character.id}`);
     return {
       id: state === "default" ? character.id : `${character.id}--${state}`,
@@ -592,6 +593,29 @@ function buildGenshinStickers(): Omit<Sticker, "kind" | "riveSrc">[] {
         ...(character.element ? [character.element, `${character.element}元素`] : []),
       ])],
       phrase: character.phrase,
+      accent: pack.accent,
+      glow: pack.glow,
+    };
+  }));
+}
+
+function buildChiikawaStickers(): Omit<Sticker, "kind" | "riveSrc">[] {
+  const pack = PACKS.find((item) => item.id === "chiikawa")!;
+  return chiikawaCharacters.flatMap((card) => card.artworks.map((artwork, index) => {
+    const state = ARTWORK_STATES[index];
+    if (!state) throw new Error(`Too many illustrations for ${card.id}`);
+    return {
+      id: state === "default" ? card.id : `${card.id}--${state}`,
+      characterId: card.id,
+      state,
+      name: card.name,
+      en: card.en,
+      packId: pack.id,
+      subject: pack.subject,
+      style: pack.style,
+      mood: pack.mood,
+      tags: [...new Set([...pack.tags, ...card.tags, card.theme, artwork.description])],
+      phrase: card.phrase,
       accent: pack.accent,
       glow: pack.glow,
     };
@@ -628,6 +652,7 @@ export const STICKERS: Sticker[] = [
   })),
   ...buildNewStickers(),
   ...buildGenshinStickers(),
+  ...buildChiikawaStickers(),
 ].flatMap((sticker) => {
   const poses = POSE_SETS[sticker.id];
   if (!poses) return [sticker];

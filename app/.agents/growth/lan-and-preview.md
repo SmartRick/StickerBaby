@@ -6,7 +6,7 @@
 - 手机工程在仓库的 `app/`（与桌面端 `src/`、`src-tauri/` 同级）；`scripts/sync-content.mjs` 默认从 `..` 读取桌面端，无需绝对路径。
 - Expo 54 / React 19.1.0 / React Native 0.81.5 / Expo Router 6。原生模块版本以 `node_modules/expo/bundledNativeModules.json` 为准；官网旧版文档可能跳转最新版，不照抄新 SDK 的版本号。
 - 电脑项目：仓库根目录。手机遥控默认关闭，TCP 38471；手机点选电脑即发起配对，不需要配对码，电脑人工确认后放行。配对会话持久化，关闭开关或重启电脑端后仍可直接重连。
-- 内容同步：`npm run sync:content` 从电脑端导出 21 个主题包 / 141 位角色 / 174 个状态 / 70 个玩法，并原样复制 175 张 WebP、74 张玩法缩略图、3 个房间、视频和 Rive；不要手工维护数量。用户明确要求贴图不压缩。生成物已在 `app/.gitignore` 中忽略，clone 后先同步；只提交字体、品牌、草地图和 `content.generated.ts`。
+- 内容同步：`npm run sync:content` 从电脑端导出 22 个主题包 / 156 位角色 / 234 个状态 / 70 个玩法，并原样复制 234 张 WebP、74 张玩法缩略图、3 个房间、视频和 Rive；不要手工维护数量。用户明确要求贴图不压缩。生成物已在 `app/.gitignore` 中忽略，clone 后先同步；只提交字体、品牌、草地图和 `content.generated.ts`。
 - `Unable to resolve "...webp"` 通常不是文件缺失，而是 Expo/Metro 在同步前已启动、没有刷新资源索引（Windows 文件监听偶发漏新增文件）。文件确认存在后，用 `npm run start:clear`（`expo start --lan --clear`）重启；`expo export` 会重新完整扫描，可用来验证文件路径是否真的正确。
 - 遥控台覆盖 26 特效 + 22 恶作剧 + 17 屏幕扰动 + 4 窗口扰动 + 1 组合；窗口扰动对已配对手机默认开放。
 - 电脑端配对会话持久化在 `data\lan.json`，重启电脑端后手机可直接重连；不要在前端提示“退出后配对失效”。
