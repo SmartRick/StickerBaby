@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "typecheck": "tsc --noEmit",
+    "test:lan": "node --test tests/lan-command.test.cjs",
     "preview": "vite preview",
     "tauri": "tauri"
   },

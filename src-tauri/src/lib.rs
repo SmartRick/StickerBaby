@@ -11,6 +11,7 @@
 mod capture;
 mod data_dir;
 mod desktop;
+mod lan;
 mod overlay;
 mod platform;
 mod sticker_creation;
@@ -85,6 +86,7 @@ pub fn run() {
                 })
                 .build(),
         )
+        .manage(lan::LanState::default())
         .manage(overlay::OverlayState::default())
         .setup(move |app| {
             // 快捷键可能被其他程序占用：逐个注册，失败只记录、不中断启动
@@ -134,6 +136,11 @@ pub fn run() {
 
             tray::create(&handle)?;
 
+            // Restore the receiver switch and paired phone sessions from disk.
+            if let Err(error) = lan::restore(&handle) {
+                eprintln!("[lan] 恢复手机遥控失败: {error}");
+            }
+
             // 兜底：主界面没有上报就绪时也要显示出来，避免应用“隐形”运行
             let fallback = handle.clone();
             std::thread::spawn(move || {
@@ -145,6 +152,12 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            lan::lan_status,
+            lan::lan_set_enabled,
+            lan::lan_decide,
+            lan::lan_revoke,
+            lan::lan_publish,
+            lan::lan_command_result,
             main_ready,
             show_main_window,
             quit_app,

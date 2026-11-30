@@ -170,6 +170,9 @@ function handle(cmd: OverlayCommand) {
     case "distort.play":
       bus.distort(cmd.kind, cmd.options);
       break;
+    case "distort.stop":
+      distort.stop();
+      break;
     case "combo.play":
       // 导弹飞入 -> 爆炸 -> 屏幕震荡 -> 裂痕（后两步由导弹特效在命中时通过 bus 触发）
       bus.effect("missile", {

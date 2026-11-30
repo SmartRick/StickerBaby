@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
+import { LanControl } from "@/components/lan-control";
 import {
   ArrowDown,
   Blend,
@@ -80,6 +81,7 @@ export function SettingsPage() {
           </div>
         )}
 
+        <LanControl />
         <MonitorSection />
 
         <SectionCard

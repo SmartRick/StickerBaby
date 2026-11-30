@@ -175,6 +175,7 @@ export type OverlayCommand =
   | { type: "effect.play"; kind: EffectKind; options?: PlayOptions }
   | { type: "effect.stop"; id?: string; kind?: EffectKind }
   | { type: "distort.play"; kind: DistortKind; options?: PlayOptions }
+  | { type: "distort.stop" }
   | { type: "combo.play"; kind: "missile-strike"; options?: PlayOptions }
   | { type: "clear.all" }
   | { type: "state.request" };

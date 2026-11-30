@@ -1,3 +1,4 @@
+import { LanConnectionHost } from "@/components/lan-control";
 import { useCallback, useEffect, useState, lazy, Suspense } from "react";
 import { Sidebar } from "@/components/sidebar";
 import { WindowBar } from "@/components/window-bar";
@@ -79,6 +80,7 @@ export function MainWindow() {
             </main>
           </div>
 
+          <LanConnectionHost />
           <ToastHost />
         </div>
       </div>

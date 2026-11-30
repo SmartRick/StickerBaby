@@ -33,6 +33,13 @@
 - `Ctrl+Alt+P` 全局锁定，`Ctrl+Alt+Q` 一键清场，`Ctrl+Alt+F12` 隐藏 / 显示悬浮层；被占用时只打印日志，不影响启动。
 - 托盘：打开主界面 / 贴纸库 / 全屏特效 / 设置、显示贴纸、全局锁定、运动模式、一键清场、退出。关闭主窗口只收进托盘。
 
+### 手机遥控（局域网）
+
+- 设置 → **手机遥控** 打开后，电脑端监听 TCP **38471**，显示所有私有 IPv4 地址（Wi-Fi / 以太网 / 虚拟网卡都会列出，并标出首选）。
+- 手机与电脑连同一 Wi-Fi，在手机「连接」页自动发现并点选电脑，电脑会弹出确认；点 **允许连接** 即配对完成。配对会话保存在 `data\lan.json`，关闭遥控或重启电脑端后仍可直接重连；可在设置页手动移除手机。
+- 只接受私有 IPv4 来源；指令走白名单（贴纸增删 / 缩放 / 翻转 / 锁定、三种桌面设置、六种手势、26 种特效、22 种恶作剧、17 种屏幕扰动和 4 种窗口扰动），不转发任意系统命令或文件路径。手机工程里的 `docs/lan-protocol.md` 是协议与验收说明。
+- 同一网段内任何设备都能发起配对请求，所以电脑端的人工确认是放行边界；只批准认识的手机。手机默认扫描自己所在的 `/24`，跨网段时无法自动发现。Windows 防火墙需允许本程序访问专用网络的 TCP 38471，Wi-Fi 也不能开启访客 / AP 隔离。
+
 ### 状态同步
 
 - 贴纸实例与设置：zustand + `localStorage` + `BroadcastChannel`，主界面与两个悬浮层共享；悬浮层只在贴纸停稳时回写位置。
@@ -45,8 +52,11 @@ pnpm install
 pnpm tauri dev     # 启动桌面应用（同时起 Vite）
 pnpm dev           # 只启动网页预览
 pnpm build         # 前端类型检查 + 构建
+pnpm test:lan      # 手机遥控指令白名单测试
 pnpm tauri build   # 打安装包
 ```
+
+局域网接收器的 Rust 测试：`cargo test --manifest-path src-tauri/Cargo.toml --lib lan::tests`。
 
 需要 Node 20+、Rust stable、Windows 上安装 WebView2（Win10/11 通常自带）。
 
@@ -61,6 +71,7 @@ src/components/              页面（playground-page 玩法页、desktop-page �
 public/assets/               特效图集（scripts 生成）
 src-tauri/src/
   overlay.rs                 两层悬浮层、光标轮询、穿透切换、显示器
+  lan.rs                     手机遥控：局域网 HTTP、配对、多网卡地址、指令回执
   capture.rs                 GDI 截屏（屏幕扰动）
   window_fx.rs               真实窗口扰动与还原
   desktop.rs                 桌面图标显隐（熊猫烧香）
@@ -83,8 +94,8 @@ src-tauri/src/
 
 ## 数据与存储（绿色便携）
 
-- 自创贴纸、AI 抠图模型、WebView 配置（设置与贴纸摆放的 localStorage）都存在
-  **软件目录旁的 `data\`**（`data\stickers`、`data\models`、`data\webview`），
+- 自创贴纸、AI 抠图模型、WebView 配置（设置与贴纸摆放的 localStorage）、手机配对会话都存在
+  **软件目录旁的 `data\`**（`data\stickers`、`data\models`、`data\webview`、`data\lan.json`），
   跟着软件走，不占系统盘；整个目录一起拷走即完成迁移。
 - `data\` 写不进去（例如装在 Program Files）时自动退回系统 `AppData\Local\com.deskpet.app`。
 - 从旧版升级：首次启动会自动把 AppData 里已有的自创贴纸复制过来、模型搬过来

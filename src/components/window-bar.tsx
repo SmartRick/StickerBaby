@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Maximize2, Minus, RotateCcw, Square, X, Zap } from "lucide-react";
+import { Maximize2, Minus, RotateCcw, Smartphone, Square, X, Zap } from "lucide-react";
 import { clearAll, runningCount, useOverlayRuntime } from "@/lib/overlay-client";
+import { useLan } from "@/lib/lan";
 import { PAGE_TITLES } from "@/lib/pages";
 import { useUiStore } from "@/lib/ui";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,9 @@ export function WindowBar() {
   const page = useUiStore((state) => state.page);
   const meta = useUiStore((state) => state.meta);
   const navigate = useUiStore((state) => state.navigate);
+  const lanEnabled = useLan((state) => !!state.status?.enabled);
+  const lanSessions = useLan((state) => state.status?.sessions.length ?? 0);
+  const lanPending = useLan((state) => state.status?.pending.length ?? 0);
 
   useEffect(() => {
     if (!inTauri) return;
@@ -82,6 +86,25 @@ export function WindowBar() {
           />
           <span className="truncate">{status}</span>
         </button>
+
+        {lanEnabled && (
+          <button
+            type="button"
+            onClick={() => navigate("settings")}
+            title="手机遥控设置"
+            className={cn(
+              "pressable flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold",
+              lanSessions > 0
+                ? "border-[#c8ecdf] bg-[#eefaf5] text-[#3b8a6f] hover:bg-[#e3f7ee]"
+                : lanPending > 0
+                  ? "border-[#ffe1a8] bg-[#fff8e9] text-[#8a6420] hover:bg-[#fff3d8]"
+                  : "border-white/70 bg-white/55 text-ink-soft hover:bg-white/85"
+            )}
+          >
+            <Smartphone className="h-3 w-3" aria-hidden />
+            {lanSessions > 0 ? `手机已连接${lanSessions > 1 ? ` · ${lanSessions}` : ""}` : lanPending > 0 ? "手机等待确认" : "手机遥控已开"}
+          </button>
+        )}
 
         <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-[#d8e4f2]" />
 
