@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "贴纸宝宝",
+    "slug": "sticker-baby-app",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "stickerbaby",
+    "icon": "./assets/brand/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stickerbaby.mobile",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "发现同一 Wi-Fi 下的贴纸宝宝电脑端，并在你确认配对后控制桌面贴纸。",
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "com.stickerbaby.mobile",
+      "edgeToEdgeEnabled": true,
+      "adaptiveIcon": { "foregroundImage": "./assets/brand/icon.png", "backgroundColor": "#F2F8FF" },
+      "permissions": ["INTERNET", "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE"]
+    },
+    "web": { "output": "static", "favicon": "./assets/brand/icon.png" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-splash-screen", { "image": "./assets/brand/icon.png", "imageWidth": 100, "resizeMode": "contain", "backgroundColor": "#F2F8FF" }],
+      "./plugins/with-lan-http.js"
+    ]
+  }
+}
