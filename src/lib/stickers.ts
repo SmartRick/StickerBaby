@@ -1,4 +1,5 @@
 import { PACKS } from "@/lib/packs";
+import genshinCharacters from "@/data/genshin.json";
 import type { Mood, Style, Subject } from "@/lib/taxonomy";
 
 import type { ChromaKey } from "@/shared/protocol";
@@ -26,7 +27,10 @@ export type StickerState =
   | "work"
   | "snack"
   | "drink"
-  | "music";
+  | "music"
+  | "artwork-2"
+  | "artwork-3"
+  | "artwork-4";
 
 export const STATE_LABEL: Record<StickerState, string> = {
   default: "默认",
@@ -45,12 +49,16 @@ export const STATE_LABEL: Record<StickerState, string> = {
   snack: "吃饼干",
   drink: "喝奶茶",
   music: "听音乐",
+  "artwork-2": "插画 2",
+  "artwork-3": "插画 3",
+  "artwork-4": "插画 4",
 };
 
 export const STATE_ORDER: StickerState[] = [
   "default", "wave", "wink", "surprise", "love", "happy",
   "idle", "nap", "sleep", "peek", "drag", "walk",
   "work", "snack", "drink", "music",
+  "artwork-2", "artwork-3", "artwork-4",
 ];
 
 export interface Sticker {
@@ -561,6 +569,35 @@ function buildNewStickers(): Omit<Sticker, "kind" | "riveSrc">[] {
   });
 }
 
+// Alternate illustrations are manually selectable, not behavioral poses.
+const GENSHIN_ARTWORK_STATES = ["default", "artwork-2", "artwork-3", "artwork-4"] as const;
+
+function buildGenshinStickers(): Omit<Sticker, "kind" | "riveSrc">[] {
+  const pack = PACKS.find((item) => item.id === "genshin-impact")!;
+  return genshinCharacters.flatMap((character) => character.artworks.map((artwork, index) => {
+    const state = GENSHIN_ARTWORK_STATES[index];
+    if (!state) throw new Error(`Too many illustrations for ${character.id}`);
+    return {
+      id: state === "default" ? character.id : `${character.id}--${state}`,
+      characterId: character.id,
+      state,
+      name: character.name,
+      en: character.en,
+      packId: pack.id,
+      subject: pack.subject,
+      style: pack.style,
+      mood: pack.mood,
+      tags: [...new Set([
+        ...pack.tags, character.region, ...character.aliases, artwork.description,
+        ...(character.element ? [character.element, `${character.element}元素`] : []),
+      ])],
+      phrase: character.phrase,
+      accent: pack.accent,
+      glow: pack.glow,
+    };
+  }));
+}
+
 const riveFiles = import.meta.glob<string>("../assets/sticker-motion/*.riv", {
   eager: true,
   query: "?url",
@@ -590,6 +627,7 @@ export const STICKERS: Sticker[] = [
     state: "default" as const,
   })),
   ...buildNewStickers(),
+  ...buildGenshinStickers(),
 ].flatMap((sticker) => {
   const poses = POSE_SETS[sticker.id];
   if (!poses) return [sticker];

@@ -1,0 +1,575 @@
+[
+  {
+    "id": "genshin-paimon",
+    "name": "派蒙",
+    "en": "Paimon",
+    "element": "",
+    "region": "提瓦特",
+    "aliases": [
+      "应急食品",
+      "旅行伙伴"
+    ],
+    "phrase": "今天也一起出发吧！",
+    "artworks": [
+      {
+        "source": "原神Q版角色贴纸合集/01.webp",
+        "description": "眨眼招手"
+      },
+      {
+        "source": "原神Q版角色贴纸合集 (2)/01.webp",
+        "description": "开心漂浮"
+      }
+    ]
+  },
+  {
+    "id": "genshin-hu-tao",
+    "name": "胡桃",
+    "en": "Hu Tao",
+    "element": "火",
+    "region": "璃月",
+    "aliases": [
+      "往生堂",
+      "往生堂堂主"
+    ],
+    "phrase": "休息一下，来桌面上玩吧。",
+    "artworks": [
+      {
+        "source": "原神Q版角色贴纸合集/02.webp",
+        "description": "单手比耶"
+      },
+      {
+        "source": "原神Q版角色贴纸合集 (2)/02.webp",
+        "description": "双手比耶与小幽灵"
+      },
+      {
+        "source": "四位元素萌系角色贴纸合集-2/02.webp",
+        "description": "猫爪手与小幽灵"
+      }
+    ]
+  },
+  {
+    "id": "genshin-zhongli",
+    "name": "钟离",
+    "en": "Zhongli",
+    "element": "岩",
+    "region": "璃月",
+    "aliases": [
+      "岩神",
+      "岩王帝君",
+      "摩拉克斯"
+    ],
+    "phrase": "忙完这一段，一起喝杯茶。",
+    "artworks": [
+      {
+        "source": "原神Q版角色贴纸合集/03.webp",
+        "description": "抱臂站立"
+      },
+      {
+        "source": "原神风四角色萌系贴纸合集/03.webp",
+        "description": "岩元素方块"
+      },
+      {
+        "source": "可爱原神风格Q版角色贴纸集/02.webp",
+        "description": "托举岩石"
+      },
+      {
+        "source": "四位元素萌系角色贴纸合集-2/04.webp",
+        "description": "岩元素环绕"
+      }
+    ]
+  },
+  {
+    "id": "genshin-raiden-shogun",
+    "name": "雷电将军",
+    "en": "Raiden Shogun",
+    "element": "雷",
+    "region": "稻妻",
+    "aliases": [
+      "雷神",
+      "雷电影",
+      "影",
+      "巴尔泽布",
+      "Raiden Ei"
+    ],
+    "phrase": "今天也陪你静静待一会儿。",
+    "artworks": [
+      {
+        "source": "原神Q版角色贴纸合集/04.webp",
+        "description": "持刀站立"
+      },
+      {
+        "source": "原神风可爱角色贴纸四宫格/04.webp",
+        "description": "雷元素环绕"
+      },
+      {
+        "source": "原神风四角色萌系贴纸合集/01.webp",
+        "description": "眨眼张手"
+      },
+      {
+        "source": "四位元素萌系角色贴纸合集-2/03.webp",
+        "description": "挥手与雷光"
+      }
+    ]
+  },
+  {
+    "id": "genshin-venti",
+    "name": "温迪",
+    "en": "Venti",
+    "element": "风",
+    "region": "蒙德",
+    "aliases": [
+      "风神",
+      "巴巴托斯",
+      "吟游诗人"
+    ],
+    "phrase": "要听一首轻快的曲子吗？",
+    "artworks": [
+      {
+        "source": "原神Q版角色贴纸合集 (2)/03.webp",
+        "description": "抱琴眨眼"
+      }
+    ]
+  },
+  {
+    "id": "genshin-klee",
+    "name": "可莉",
+    "en": "Klee",
+    "element": "火",
+    "region": "蒙德",
+    "aliases": [
+      "火花骑士",
+      "嘟嘟可"
+    ],
+    "phrase": "今天的桌面探险开始啦！",
+    "artworks": [
+      {
+        "source": "原神Q版角色贴纸合集 (2)/04.webp",
+        "description": "张手奔跑"
+      },
+      {
+        "source": "四位可爱元素系角色贴纸合集-1/01.webp",
+        "description": "眨眼招手"
+      }
+    ]
+  },
+  {
+    "id": "genshin-wanderer",
+    "name": "流浪者",
+    "en": "Wanderer",
+    "element": "风",
+    "region": "须弥",
+    "aliases": [
+      "散兵",
+      "阿帽",
+      "国崩",
+      "Scaramouche"
+    ],
+    "phrase": "我就在这里，继续忙你的吧。",
+    "artworks": [
+      {
+        "source": "原神风可爱角色贴纸四宫格/01.webp",
+        "description": "斗笠与风光"
+      }
+    ]
+  },
+  {
+    "id": "genshin-alhaitham",
+    "name": "艾尔海森",
+    "en": "Alhaitham",
+    "element": "草",
+    "region": "须弥",
+    "aliases": [
+      "教令院",
+      "书记官"
+    ],
+    "phrase": "留一点安静的阅读时间吧。",
+    "artworks": [
+      {
+        "source": "原神风可爱角色贴纸四宫格/02.webp",
+        "description": "捧书阅读"
+      }
+    ]
+  },
+  {
+    "id": "genshin-nilou",
+    "name": "妮露",
+    "en": "Nilou",
+    "element": "水",
+    "region": "须弥",
+    "aliases": [
+      "舞者",
+      "祖拜尔剧场"
+    ],
+    "phrase": "给今天添一点轻快的舞步。",
+    "artworks": [
+      {
+        "source": "原神风可爱角色贴纸四宫格/03.webp",
+        "description": "眨眼起舞"
+      }
+    ]
+  },
+  {
+    "id": "genshin-nahida",
+    "name": "纳西妲",
+    "en": "Nahida",
+    "element": "草",
+    "region": "须弥",
+    "aliases": [
+      "草神",
+      "小吉祥草王",
+      "布耶尔"
+    ],
+    "phrase": "慢慢想，灵感会冒出小芽。",
+    "artworks": [
+      {
+        "source": "原神风四角色萌系贴纸合集/02.webp",
+        "description": "张手与四叶草"
+      }
+    ]
+  },
+  {
+    "id": "genshin-xiao",
+    "name": "魈",
+    "en": "Xiao",
+    "element": "风",
+    "region": "璃月",
+    "aliases": [
+      "降魔大圣",
+      "金鹏",
+      "夜叉"
+    ],
+    "phrase": "需要陪伴的时候，我就在这里。",
+    "artworks": [
+      {
+        "source": "原神风四角色萌系贴纸合集/04.webp",
+        "description": "持枪坐云"
+      },
+      {
+        "source": "可爱原神风格Q版角色贴纸集/01.webp",
+        "description": "持枪与傩面"
+      }
+    ]
+  },
+  {
+    "id": "genshin-yae-miko",
+    "name": "八重神子",
+    "en": "Yae Miko",
+    "element": "雷",
+    "region": "稻妻",
+    "aliases": [
+      "宫司",
+      "八重堂",
+      "狐狸"
+    ],
+    "phrase": "小憩片刻，也很不错嘛。",
+    "artworks": [
+      {
+        "source": "可爱原神风格Q版角色贴纸集/03.webp",
+        "description": "眨眼与小狐狸"
+      },
+      {
+        "source": "四大萌系角色贴纸合集/04.webp",
+        "description": "爱心与小狐狸"
+      }
+    ]
+  },
+  {
+    "id": "genshin-sangonomiya-kokomi",
+    "name": "珊瑚宫心海",
+    "en": "Sangonomiya Kokomi",
+    "element": "水",
+    "region": "稻妻",
+    "aliases": [
+      "心海",
+      "海祇岛",
+      "珊瑚宫"
+    ],
+    "phrase": "先把精力补充好，再继续吧。",
+    "artworks": [
+      {
+        "source": "可爱原神风格Q版角色贴纸集/04.webp",
+        "description": "漂浮与水母"
+      }
+    ]
+  },
+  {
+    "id": "genshin-tartaglia",
+    "name": "达达利亚",
+    "en": "Tartaglia",
+    "element": "水",
+    "region": "至冬",
+    "aliases": [
+      "公子",
+      "Childe",
+      "愚人众"
+    ],
+    "phrase": "准备好迎接今天的小挑战了吗？",
+    "artworks": [
+      {
+        "source": "四位元素萌系角色贴纸合集-2/01.webp",
+        "description": "眨眼与水花"
+      },
+      {
+        "source": "四位可爱元素系角色贴纸合集-1/03.webp",
+        "description": "挥手与水光"
+      }
+    ]
+  },
+  {
+    "id": "genshin-diluc",
+    "name": "迪卢克",
+    "en": "Diluc",
+    "element": "火",
+    "region": "蒙德",
+    "aliases": [
+      "晨曦酒庄",
+      "暗夜英雄",
+      "卢姥爷"
+    ],
+    "phrase": "忙完记得给自己留一点休息时间。",
+    "artworks": [
+      {
+        "source": "四位元素风格Q版角色贴纸合集/01.webp",
+        "description": "火焰与大剑"
+      },
+      {
+        "source": "四元素萌系角色贴纸表情包/01.webp",
+        "description": "抱臂与火光"
+      },
+      {
+        "source": "四元素萌系角色贴纸集/01.webp",
+        "description": "举杯站立"
+      }
+    ]
+  },
+  {
+    "id": "genshin-keqing",
+    "name": "刻晴",
+    "en": "Keqing",
+    "element": "雷",
+    "region": "璃月",
+    "aliases": [
+      "玉衡星",
+      "璃月七星"
+    ],
+    "phrase": "一步一步，把今天的计划完成吧。",
+    "artworks": [
+      {
+        "source": "四位元素风格Q版角色贴纸合集/02.webp",
+        "description": "持剑跃起"
+      },
+      {
+        "source": "四位可爱元素系角色贴纸合集-1/02.webp",
+        "description": "眨眼与雷符"
+      },
+      {
+        "source": "四元素萌系角色贴纸表情包/02.webp",
+        "description": "眨眼招手"
+      },
+      {
+        "source": "四元素萌系角色贴纸集/02.webp",
+        "description": "持剑与雷光"
+      }
+    ]
+  },
+  {
+    "id": "genshin-cyno",
+    "name": "赛诺",
+    "en": "Cyno",
+    "element": "雷",
+    "region": "须弥",
+    "aliases": [
+      "大风纪官",
+      "风纪官"
+    ],
+    "phrase": "专注一会儿，再休息一会儿。",
+    "artworks": [
+      {
+        "source": "四位元素风格Q版角色贴纸合集/03.webp",
+        "description": "持枪与雷光"
+      },
+      {
+        "source": "四元素萌系角色贴纸表情包/03.webp",
+        "description": "张手持枪"
+      },
+      {
+        "source": "四元素萌系角色贴纸集/03.webp",
+        "description": "坐姿与雷光"
+      }
+    ]
+  },
+  {
+    "id": "genshin-neuvillette",
+    "name": "那维莱特",
+    "en": "Neuvillette",
+    "element": "水",
+    "region": "枫丹",
+    "aliases": [
+      "最高审判官",
+      "水龙",
+      "那维"
+    ],
+    "phrase": "别忘了喝水，慢慢来。",
+    "artworks": [
+      {
+        "source": "四位元素风格Q版角色贴纸合集/04.webp",
+        "description": "持杖与水光"
+      },
+      {
+        "source": "四元素萌系角色贴纸表情包/04.webp",
+        "description": "水泡环绕"
+      },
+      {
+        "source": "四元素萌系角色贴纸集/04.webp",
+        "description": "天平与水光"
+      }
+    ]
+  },
+  {
+    "id": "genshin-mona",
+    "name": "莫娜",
+    "en": "Mona",
+    "element": "水",
+    "region": "蒙德",
+    "aliases": [
+      "占星术士",
+      "阿斯托洛吉斯"
+    ],
+    "phrase": "今天的星光，也落在你的桌面。",
+    "artworks": [
+      {
+        "source": "四位可爱元素系角色贴纸合集-1/04.webp",
+        "description": "星盘与水元素"
+      }
+    ]
+  },
+  {
+    "id": "genshin-kaedehara-kazuha",
+    "name": "枫原万叶",
+    "en": "Kaedehara Kazuha",
+    "element": "风",
+    "region": "稻妻",
+    "aliases": [
+      "万叶",
+      "枫叶",
+      "浪人武士"
+    ],
+    "phrase": "让风带走一点疲惫吧。",
+    "artworks": [
+      {
+        "source": "四元素Q版角色贴纸合集/01.webp",
+        "description": "枫叶与跃起"
+      }
+    ]
+  },
+  {
+    "id": "genshin-ganyu",
+    "name": "甘雨",
+    "en": "Ganyu",
+    "element": "冰",
+    "region": "璃月",
+    "aliases": [
+      "椰羊",
+      "月海亭"
+    ],
+    "phrase": "辛苦啦，稍稍休息一下。",
+    "artworks": [
+      {
+        "source": "四元素Q版角色贴纸合集/02.webp",
+        "description": "捧花与冰晶"
+      }
+    ]
+  },
+  {
+    "id": "genshin-kamisato-ayaka",
+    "name": "神里绫华",
+    "en": "Kamisato Ayaka",
+    "element": "冰",
+    "region": "稻妻",
+    "aliases": [
+      "绫华",
+      "白鹭公主",
+      "社奉行"
+    ],
+    "phrase": "愿今天也有一段轻松的时光。",
+    "artworks": [
+      {
+        "source": "四元素Q版角色贴纸合集/03.webp",
+        "description": "折扇与冰花"
+      }
+    ]
+  },
+  {
+    "id": "genshin-albedo",
+    "name": "阿贝多",
+    "en": "Albedo",
+    "element": "岩",
+    "region": "蒙德",
+    "aliases": [
+      "白垩之子",
+      "炼金术士"
+    ],
+    "phrase": "今天也来记录一点新发现。",
+    "artworks": [
+      {
+        "source": "四元素Q版角色贴纸合集/04.webp",
+        "description": "炼金与岩元素"
+      }
+    ]
+  },
+  {
+    "id": "genshin-navia",
+    "name": "娜维娅",
+    "en": "Navia",
+    "element": "岩",
+    "region": "枫丹",
+    "aliases": [
+      "刺玫会",
+      "会长"
+    ],
+    "phrase": "给自己一点甜甜的好心情吧。",
+    "artworks": [
+      {
+        "source": "四大萌系角色贴纸合集/01.webp",
+        "description": "眨眼与礼帽"
+      }
+    ]
+  },
+  {
+    "id": "genshin-furina",
+    "name": "芙宁娜",
+    "en": "Furina",
+    "element": "水",
+    "region": "枫丹",
+    "aliases": [
+      "芙芙",
+      "Focalors"
+    ],
+    "phrase": "今天的桌面，也值得一场好戏。",
+    "artworks": [
+      {
+        "source": "四大萌系角色贴纸合集/02.webp",
+        "description": "张手与水泡"
+      }
+    ]
+  },
+  {
+    "id": "genshin-arataki-itto",
+    "name": "荒泷一斗",
+    "en": "Arataki Itto",
+    "element": "岩",
+    "region": "稻妻",
+    "aliases": [
+      "一斗",
+      "荒泷派",
+      "鬼族"
+    ],
+    "phrase": "打起精神，快乐出发！",
+    "artworks": [
+      {
+        "source": "四大萌系角色贴纸合集/03.webp",
+        "description": "握拳欢呼"
+      }
+    ]
+  }
+]

@@ -174,7 +174,7 @@ function LibraryCard({ character }: { character: StickerCharacter }) {
   };
 
   const addToDesktop = () => {
-    addPet(sticker.id);
+    addPet(pose.id);
     selectSticker(pose.id);
     setPreviewOpen(false);
     toast(`「${character.name}」已经在桌面上啦`, "success");

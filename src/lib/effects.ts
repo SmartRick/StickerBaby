@@ -90,6 +90,7 @@ const EFFECT_BY_PACK: Record<string, PetEffect> = {
   "office-emotions": "note",
   "office-daily": "note",
   "office-cute": "note",
+  "genshin-impact": "star",
 };
 
 const EFFECT_BY_MOOD: Record<Mood, PetEffect> = {

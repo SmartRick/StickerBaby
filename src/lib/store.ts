@@ -244,6 +244,7 @@ export const useAppStore = create<AppStore>()(
             {
               id,
               stickerId: baseId,
+              pose: variant && variant.state !== "default" ? variant.state : undefined,
               x: Math.min(0.9, Math.max(0.1, x)),
               y: Math.min(0.86, Math.max(0.42, y)),
               scale: 1,
