@@ -3,7 +3,7 @@
 适用：手机配对、遥控接口、状态同步和安全校验。
 更新：2026-11-23｜状态：编译、指令测试和 HTTP 往返测试已验证；尚未真机联调。
 
-- 手机工程：`G:\project\project\app\stickerBabyAPP`，Expo SDK 54。
+- 手机工程：仓库内 `app/`（与桌面端同仓库），Expo SDK 54；内容同步脚本默认从 `..` 读取桌面端。
 - 接收器 `src-tauri/src/lan.rs`，默认关闭，设置页「手机遥控」手动开启 TCP 38471。服务只接收私有 IPv4 和回环测试来源。
 - 配对为主窗口人工确认（手机端已去掉配对码）：同一 IP 重复点按复用 pending，不重复弹窗；手机取消走 `DELETE /pair/:id`（Bearer pollToken），电脑弹窗随之关闭；每 IP 每分钟最多 5 次。待确认记录 90 秒过期。
 - 会话和遥控开关持久化在 `data/lan.json`（便携 data 或 AppData），启动时 `lan::restore` 自动恢复；关闭遥控、重启应用都不撤销会话，只有手动移除手机或手机会话 DELETE 才失效。不要再用内存 TTL 或“关闭即清空”。
