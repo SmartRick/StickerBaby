@@ -139,7 +139,7 @@
 
 ## 原神同人插画导入（2026-11-23）
 
-- `design/yuans-cut` 的 12 个目录共 48 张透明 WebP，逐张识别为 26 个角色，全部导入 `genshin-impact`（原神）主题包，保持原图字节一致。
+- 本地 `design/yuans-cut` 的 12 个目录共 48 张透明 WebP，逐张识别为 26 个角色，全部导入 `genshin-impact`（原神）主题包，保持原图字节一致。原始拼图与切图不入库，仓库只保留 `src/assets/stickers` 成品和 `src/data/genshin.json`。
 - `src/data/genshin.json` 是源图与角色的对应清单，包含中文名、英文名、别名、元素、地区和插画描述；前端与导入脚本共享该清单。派蒙没有元素归属，保留空值。
 - 同一角色的多张同人画是不同插画，使用 `artwork-2/3/4` 状态供手动选择；不套用睡觉、被拖拽等自动行为。
 - 运行 `python scripts/import-genshin-cuts.py` 复制素材；`python scripts/import-genshin-cuts.py --check` 检查完整覆盖、来源与目标唯一，以及 SHA-256 一致。脚本只使用标准库。

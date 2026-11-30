@@ -118,7 +118,7 @@ pnpm tauri build   # 打安装包
 ```bash
 cd app
 npm install
-npm run sync:content   # 从仓库根目录的桌面端同步素材（已提交素材时可选）
+npm run sync:content   # 首次 clone / 桌面端内容更新后生成手机素材
 npm start              # Expo Go 扫码，手机与电脑同一 Wi-Fi
 ```
 
@@ -165,7 +165,7 @@ flowchart LR
 ├─ public/assets/           生成的特效图集
 ├─ app/                     Expo 手机端
 ├─ docs/media/              README 截图与 GIF
-├─ design/                  贴纸、品牌与裁切源素材
+├─ design/                  （本地）设计源图，运行时不依赖，不入库
 └─ scripts/                 导入、构建、缩略图与调试脚本
 ```
 
@@ -176,6 +176,14 @@ flowchart LR
 - `data/` 写不进去（例如装在 Program Files）时，自动退回 `AppData\Local\com.deskpet.app`。
 - 整个 `data/` 拷走即可迁移；换电脑不用重新摆贴纸。
 - 手机遥控只在局域网内通信，配对需要电脑确认；“AI 生成”是本地随机挑选 + 文案包装，不会上传任何数据。
+
+## 仓库体积与素材策略
+
+- 运行只需要 `src/assets`、`public/assets`、`src-tauri/icons`，以及 app 的字体 / 品牌 / 草地图；`design/` 是裁图源，不参与构建，也不提交到仓库。
+- app 的贴纸、玩法缩略图、Rive、视频和房间图由 `app/scripts/sync-content.mjs` 从桌面端复制，已在 `app/.gitignore` 中忽略。首次 clone 或桌面端内容更新后运行 `cd app && npm run sync:content`。
+- 原神等第三方素材只保留最终 WebP 成品；原始拼图与切图留在本地 `design/`，需要时运行 `scripts/import-*-cuts.py` 重新导入。
+- `design/` 和 app 同步生成的素材都在 `.gitignore` 中；`git clean -xdf` 会把它们一起删掉，清理前请先备份，或从旧提交 / 自己的素材库恢复。
+- 仓库历史里仍可能保留早期提交过的设计源图和生成素材；普通删除不会让旧提交消失。要在 GitHub 上彻底缩小历史体积，需要重写历史（如 `git filter-repo`）或改用 Git LFS。
 
 ## 已知边界
 
@@ -195,7 +203,7 @@ pnpm test:lan
 cd app && npm run typecheck && npm test
 ```
 
-请勿提交 `node_modules/`、`dist*/`、`src-tauri/target/` 和 `android/` 等生成目录。
+请勿提交 `node_modules/`、`dist*/`、`src-tauri/target/`、`android/`、`design/`，以及 app 下由 `npm run sync:content` 生成的贴纸 / 玩法 / Rive / 视频 / 房间图。
 
 ## 致谢与许可
 

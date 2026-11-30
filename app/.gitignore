@@ -8,3 +8,10 @@ ios/
 *.tsbuildinfo
 .env
 expo-env.d.ts
+
+# Generated from the desktop project; run npm run sync:content
+assets/stickers/
+assets/playables/
+assets/rive/
+assets/video/
+assets/scenes/room*.webp

@@ -26,3 +26,6 @@ src-tauri/gen
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only design source material; final assets live in src/assets
+/design/

@@ -23,7 +23,7 @@
 
 四张原始合集是**不透明灰底 WebP**（不是带 alpha 的透明 PNG），所以 `slice_sprite_icons.py` 的 alpha 投影不能直接套用：要先做背景抠除（flood fill / 色差 matte），再按上面的内容 bbox + 8px 边 + contact sheet 流程处理。不要直接用等分网格。
 
-当前成品在 `src/assets/stickers/`（24 张，文件名与 `src/lib/stickers.ts` 的 id 对应），裁切工作副本在 `design/stickers/`。如果重切，保持文件名和 1:1 方形画布（或用 `object-contain` 适配非正方形），UI 会自动使用新图。
+当前成品在 `src/assets/stickers/`（24 张，文件名与 `src/lib/stickers.ts` 的 id 对应），裁切工作副本在本地 `design/stickers/`（不入库）。如果重切，保持文件名和 1:1 方形画布（或用 `object-contain` 适配非正方形），UI 会自动使用新图。
 
 ## 2026-11-20 招手图
 

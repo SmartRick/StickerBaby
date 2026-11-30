@@ -5,7 +5,7 @@
 ## 软件名 / 图标
 
 - 正式名：**贴纸宝宝**（Sticker Baby）。
-- 图标原图：`design/sticker-baby-logo.png`（2048×2048，橘白猫方形图标）。
+- 图标原图：`design/sticker-baby-logo.png`（2048×2048，橘白猫方形图标；`design/` 为本地源，不入库）。
 - 系统图标：`pnpm tauri icon design/sticker-baby-logo.png`，生成 `src-tauri/icons/*`；tray 使用 `default_window_icon()`，重启后生效。
 - 侧栏 logo：`src/assets/brand/sticker-baby.webp`（256×256 WebP）。
 - favicon：`public/favicon.png`（128×128）。

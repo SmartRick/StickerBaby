@@ -14,7 +14,7 @@
 ```powershell
 cd app
 npm install
-npm run sync:content   # 从仓库根目录的桌面端同步贴纸 / 玩法素材
+npm run sync:content   # 首次 clone / 桌面端内容更新后必须运行
 npm start              # Expo Go 扫码，手机与电脑同一 Wi-Fi
 ```
 
@@ -27,7 +27,7 @@ npm run lint
 npm test
 npm run export:web      # dist-web/，可作为静态预览
 npm run export:android  # dist-android/，Android JS 与资源包，不是 APK
-npm run sync:content    # 从电脑端同步主题包/贴纸/状态/玩法原图（不压缩）
+npm run sync:content    # 生成贴纸/玩法/Rive/视频/房间图（不压缩，生成物不入库）
 npm run start:clear     # 清 Metro 缓存后重新启动
 ```
 
@@ -35,12 +35,14 @@ npm run start:clear     # 清 Metro 缓存后重新启动
 
 电脑端新增或改动贴纸、玩法、主题包后，先运行 `npm run sync:content`，再启动手机端。同步新增大量图片后，如果 Expo 报 `Unable to resolve ...webp`，说明开发服务器还在用旧资源索引；用 `npm run start:clear` 清缓存重启一次即可。
 
+`app/assets` 下的贴纸、玩法缩略图、Rive、视频和房间图由同步脚本生成，已在 `app/.gitignore` 中忽略，不重复提交到仓库。首次 clone 后先运行同步，再执行 `npm start`；如果只查看界面，`npm run web` 也需要先同步一次。
+
 ## 与桌面端的关系
 
 手机端不复制业务逻辑，只消费桌面端导出的内容清单和原始素材：
 
 - 内容清单由 `scripts/sync-content.mjs` 读取桌面端的 `src/lib/packs.ts`、`src/lib/stickers.ts`、`src/lib/characters.ts`、`src/domain/playables.ts` 生成 `src/lib/content.generated.ts`。
-- 贴纸、玩法缩略图、房间、视频和 Rive 素材从桌面端 `src/assets`、`public/assets` 原样复制，不压缩。
+- 贴纸、玩法缩略图、房间、视频和 Rive 素材从桌面端 `src/assets`、`public/assets` 原样复制，不压缩；这些生成物已在 `app/.gitignore` 中忽略，不重复入库。
 - 遥控指令通过局域网 HTTP 发送到桌面端 `src-tauri/src/lan.rs`，由桌面端白名单校验后交给主界面执行。
 - 协议与验收说明见 [局域网协议](docs/lan-protocol.md)。
 

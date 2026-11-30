@@ -7,7 +7,7 @@
 ## 品牌
 
 - 软件正式名：**贴纸宝宝**（英文 Sticker Baby）。所有用户可见处用这个名字：窗口、托盘、侧栏、状态、README、设置页底部。
-- 图标：`design/sticker-baby-logo.png`；系统图标用 `pnpm tauri icon` 生成；侧栏左上角用 `src/assets/brand/sticker-baby.webp`。
+- 图标：`design/sticker-baby-logo.png`（本地源，不入库）；系统图标用 `pnpm tauri icon` 生成；侧栏左上角用 `src/assets/brand/sticker-baby.webp`。
 - 字体：统一使用资源圆体（`DeskPetBody`），标题/正文同一套；旧站酷庆科黄油体因缺字已移除；详见 `brand-and-fonts.md`。
 
 ## 首页
@@ -22,7 +22,7 @@
 - 不要收藏功能、不要收藏筛选/收藏卡片/favorites 字段。
 - 贴纸仓库：标题右侧“查看全部”；没有副标题、没有底部“管理全部贴纸”；滚动区左右留 6px，防止选中蓝环被裁；容器底部内边距尽量小。
 - 左侧栏：宽度 224px；选中项右侧不要蓝点；高亮项不要阴影、不要白色描边；整体下边不要白色描边线；不要“今日小提示”卡片，不要版本行，不要桌面数量状态（数量在顶栏）；打招呼小猫居中可点。
-- 打招呼：文字在左上角；点击后 Q 弹一下、换下一只招手图并换文案；6 张来自 `design/waving`。
+- 打招呼：文字在左上角；点击后 Q 弹一下、换下一只招手图并换文案；6 张来自本地 `design/waving`（不入库），成品在 `src/assets/sidebar/`。
 
 ## 顶栏状态
 
