@@ -8,6 +8,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Expo 54](https://img.shields.io/badge/Expo-54-000020?logo=expo&logoColor=white)](https://expo.dev)
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?logo=windows&logoColor=white)](#快速开始)
+[![Release](https://img.shields.io/github/v/release/SmartRick/StickerBaby?display_name=tag&sort=semver)](https://github.com/SmartRick/StickerBaby/releases)
 [![License](https://img.shields.io/badge/License-Apache--2.0-6DA544)](LICENSE)
 
 <img src="docs/media/hero.webp" alt="贴纸宝宝桌面" width="100%">
@@ -28,6 +29,11 @@
   <a href="#快速开始">快速开始</a> ·
   <a href="#架构">架构</a>
 </p>
+
+## 下载
+
+- **Windows 10 / 11**：从 [Releases](https://github.com/SmartRick/StickerBaby/releases/latest) 下载 `StickerBaby_0.1.0_x64-setup.exe`（推荐）或 `StickerBaby_0.1.0_x64_zh-CN.msi`。安装包未做代码签名，SmartScreen 提示“未知发布者”时选择“更多信息 → 仍要运行”。
+- **Android**：下载 `StickerBaby_0.1.0_android.apk`，允许“安装未知应用”后侧载。APK 使用调试签名，适合体验和局域网遥控测试；正式上架需要配置自己的发布签名。
 
 ## 桌面上的小生命
 
